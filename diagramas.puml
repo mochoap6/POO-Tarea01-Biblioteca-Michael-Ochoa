@@ -1,0 +1,35 @@
+@startuml
+class Biblioteca {
+    +consultarPrestamos(estudiante: Estudiante)
+    +registrarDevolucion(prestamo: Prestamo)
+    +verificarDisponibilidad(libro: Libro): boolean
+}
+
+class Libro {
+    -titulo: String
+    -autor: String
+    -isbn: String
+    -estadoDisponibilidad: boolean
+}
+
+class Estudiante {
+    -cedula: String
+    -nombre: String
+    -apellido: String
+    -carrera: String
+}
+
+class Prestamo {
+    -fechaPrestamo: Date
+    -fechaDevolucion: Date
+    -estado: String
+}
+
+' Relaciones
+Biblioteca --> Prestamo
+Biblioteca --> Libro
+Biblioteca --> Estudiante
+
+Estudiante "1" --> "0..*" Prestamo : tiene
+Libro "1" --> "0..1" Prestamo : es prestado en
+@enduml
